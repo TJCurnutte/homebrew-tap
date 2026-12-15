@@ -7,14 +7,12 @@ cask "tokenburn" do
   desc "Live LiteLLM and local AI harness token usage (tok/s & $/hr) for macOS"
   homepage "https://tokenburn.neural-forge.io/"
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "TokenBurn.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/TokenBurn.app"],
-                   sudo: false
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/TokenBurn.app"]
   end
 
   zap trash: [
