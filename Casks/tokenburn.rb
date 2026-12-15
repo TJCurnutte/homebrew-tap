@@ -1,6 +1,6 @@
 cask "tokenburn" do
-  version "3.0.3"
-  sha256 "4ffe5651f6419c6d310dc27bc62f914662cfbef2e30466132d3cdcb86f64da88"
+  version "3.0.4"
+  sha256 "9907a65fe86248ea119871f1e2ecd2a742c7e6846f289ab5bfad8682b32292e8"
 
   url "https://github.com/TJCurnutte/tokenburn/releases/download/v#{version}/TokenBurn.zip"
   name "TokenBurn"
