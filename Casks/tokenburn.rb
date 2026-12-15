@@ -1,0 +1,25 @@
+cask "tokenburn" do
+  version "2.5.1"
+  sha256 "04e87c6ff66bcec38fb3a54be54296528ba0b9eda79ab06d63518d1f50fd7481"
+
+  url "https://github.com/TJCurnutte/tokenburn/releases/download/v#{version}/TokenBurn.zip"
+  name "TokenBurn"
+  desc "Live LiteLLM and local AI harness token usage (tok/s & $/hr) for macOS"
+  homepage "https://tokenburn.neural-forge.io/"
+
+  depends_on macos: ">= :ventura"
+
+  app "TokenBurn.app"
+
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/TokenBurn.app"],
+                   sudo: false
+  end
+
+  zap trash: [
+    "~/.config/tokenburn",
+    "~/Library/Application Support/TokenBurn",
+    "~/Library/Preferences/local.tokenburn.plist",
+  ]
+end
